@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Marriage Scoring Calculator</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // register service worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('service-worker.js')
+            .catch((err) => console.error('SW registration failed', err));
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Marriage Scoring Calculator</h1>
+      <button id="themeToggle" aria-label="Toggle dark/light theme">🌙</button>
+    </header>
+    <main id="main" class="container">
+      <!-- Setup screen: players management -->
+      <section id="setup" aria-label="Setup players">
+        <h2>Players</h2>
+        <div id="playerList" class="player-list"></div>
+        <div class="player-add">
+          <input type="text" id="newPlayerName" placeholder="Add player name" />
+          <button id="addPlayerBtn">Add Player</button>
+        </div>
+        <div class="actions">
+          <button id="startGameBtn" disabled>Start Game</button>
+        </div>
+      </section>
+
+      <!-- Game screen: round entry and history -->
+      <section id="game" class="hidden" aria-label="Game play">
+        <h2>New Round</h2>
+        <form id="roundForm">
+          <div class="round-fields" id="roundFields"></div>
+          <div class="sticky-footer">
+            <button type="button" id="calculateBtn">Calculate</button>
+            <button type="button" id="saveRoundBtn" disabled>Save Round</button>
+          </div>
+        </form>
+        <div id="resultContainer" class="hidden"></div>
+
+        <h2>History</h2>
+        <div id="historyList"></div>
+        <div class="actions">
+          <button id="undoBtn" disabled>Undo Last</button>
+        </div>
+      </section>
+    </main>
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
