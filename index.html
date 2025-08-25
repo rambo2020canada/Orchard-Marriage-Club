@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#ffffff" />
     <title>Marriage Scoring Calculator</title>
     <link rel="manifest" href="./manifest.json" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="./style.css" />
     <script>
       // register service worker
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker
-            .register('service-worker.js')
+            .register('./service-worker.js')
             .catch((err) => console.error('SW registration failed', err));
         });
       }
@@ -23,15 +23,21 @@
       <h1>Marriage Scoring Calculator</h1>
       <button id="themeToggle" aria-label="Toggle dark/light theme">🌙</button>
     </header>
+
     <main id="main" class="container">
       <!-- Setup screen: players management -->
       <section id="setup" aria-label="Setup players">
         <h2>Players</h2>
-        <div id="playerList" class="player-list"></div>
+
+        <!-- Add player input (ID changed to match app.js) -->
         <div class="player-add">
-          <input type="text" id="newPlayerName" placeholder="Add player name" />
+          <input type="text" id="addPlayerName" placeholder="Add player name" />
           <button id="addPlayerBtn">Add Player</button>
         </div>
+
+        <!-- Players list (now a UL with the ID app.js expects) -->
+        <ul id="playersList" class="player-list"></ul>
+
         <div class="actions">
           <button id="startGameBtn" disabled>Start Game</button>
         </div>
@@ -47,6 +53,7 @@
             <button type="button" id="saveRoundBtn" disabled>Save Round</button>
           </div>
         </form>
+
         <div id="resultContainer" class="hidden"></div>
 
         <h2>History</h2>
@@ -56,9 +63,10 @@
         </div>
       </section>
     </main>
+
     <div id="toast" class="toast hidden"></div>
 
-    <script src="db.js"></script>
-    <script src="app.js"></script>
+    <!-- Load the app as an ES module (db.js is imported inside app.js) -->
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
